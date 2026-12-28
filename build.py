@@ -1,5 +1,5 @@
 """Build a sample large-print sudoku book and self-verify quality."""
-import sys, time
+import os, sys, time
 from copy import deepcopy
 from sudoku import make_puzzle, count_solutions, grid_key
 from book import build_book
@@ -30,6 +30,7 @@ if __name__ == "__main__":
     clue_counts = [sum(1 for r in p for v in r if v) for p in puzzles]
     uniq = len({grid_key(s) for s in solutions})
     all_unique_sol = all(count_solutions(deepcopy(p)) == 1 for p in puzzles)
+    os.makedirs("output", exist_ok=True)
     out = f"output/sample_{difficulty}_{n}.pdf"
     pages = build_book(puzzles, solutions, out,
                        title="Large Print Sudoku", difficulty_label=difficulty.capitalize())
